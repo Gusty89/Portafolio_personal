@@ -1,0 +1,50 @@
+.footer-content {
+  text-align: center;
+}
+
+/* Enlaces de navegación interna entre secciones */
+.footer-nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.footer-nav a {
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: inherit;
+  opacity: 0.85;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.footer-nav a:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.footer-links {
+  display: flex;        /* Activa el diseño flexible */
+  justify-content: center; /* Centra los elementos horizontalmente */
+  gap: 20px;            /* Crea un espacio de 20px entre cada enlace */
+  margin-top: 10px;     /* Opcional: un poco de espacio con el texto de arriba */
+}
+
+.footer-links a {
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+}
+
+.footer-links a:hover {
+  opacity: 1;
+}
+
+.footer-info {
+  margin-top: 14px;
+  font-size: 0.88rem;
+  opacity: 0.75;
+}

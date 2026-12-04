@@ -6,17 +6,63 @@ function ReadSection({ title, text, ariaLabel, audioSrc, preferTTS = false }) {
   const supported = typeof window !== 'undefined' && 'speechSynthesis' in window;
   const audioRef = useRef(null);
   const utteranceRef = useRef(null);
+  const isCancelledRef = useRef(false);
 
   const selectSpanishVoice = (voices) => {
     if (!voices || voices.length === 0) return null;
-    const spanishVoices = voices.filter((v) => /es|spanish/i.test(v.lang) || /spanish/i.test(v.name));
+    const spanishVoices = voices.filter(
+      (v) => /es|spanish/i.test(v.lang) || /spanish/i.test(v.name)
+    );
     const priority = ['es-419', 'es-AR', 'es-MX', 'es-ES', 'es'];
     for (const code of priority) {
-      const match = spanishVoices.find((voice) => voice.lang.toLowerCase().startsWith(code.toLowerCase()));
+      const match = spanishVoices.find((v) =>
+        v.lang.toLowerCase().startsWith(code.toLowerCase())
+      );
       if (match) return match;
     }
     if (spanishVoices.length > 0) return spanishVoices[0];
     return null;
+  };
+
+  // Divide textos largos en fragmentos cortos (~180 caracteres) respetando puntos y saltos de línea
+  // para evitar el límite de buffer de Chrome en Windows
+  const splitTextIntoChunks = (rawText, maxLength = 180) => {
+    if (!rawText) return [];
+    const normalized = rawText.replace(/\s+/g, ' ').trim();
+    if (normalized.length <= maxLength) return [normalized];
+
+    const sentences = normalized.match(/[^.!?;\n]+[.!?;]?/g) || [normalized];
+    const chunks = [];
+    let current = '';
+
+    for (const sentence of sentences) {
+      const trimmed = sentence.trim();
+      if (!trimmed) continue;
+
+      if ((current + ' ' + trimmed).trim().length <= maxLength) {
+        current = (current + ' ' + trimmed).trim();
+      } else {
+        if (current) chunks.push(current);
+        if (trimmed.length <= maxLength) {
+          current = trimmed;
+        } else {
+          // Si una oración individual es muy larga, se parte por palabras
+          const words = trimmed.split(' ');
+          let subChunk = '';
+          for (const word of words) {
+            if ((subChunk + ' ' + word).trim().length <= maxLength) {
+              subChunk = (subChunk + ' ' + word).trim();
+            } else {
+              if (subChunk) chunks.push(subChunk);
+              subChunk = word;
+            }
+          }
+          current = subChunk;
+        }
+      }
+    }
+    if (current) chunks.push(current);
+    return chunks;
   };
 
   useEffect(() => {
@@ -37,51 +83,80 @@ function ReadSection({ title, text, ariaLabel, audioSrc, preferTTS = false }) {
     return () => {
       window.speechSynthesis.removeEventListener('voiceschanged', voicesChangedListener);
       clearTimeout(delayedCheck);
+      isCancelledRef.current = true;
       if (audioRef.current) {
         audioRef.current.pause();
         audioRef.current.src = '';
       }
-      if (utteranceRef.current) {
-        window.speechSynthesis.cancel();
-      }
+      window.speechSynthesis.cancel();
     };
   }, [supported]);
 
   const handleSpeak = async () => {
-    if (!supported) return;
+    if (!supported && !audioSrc) return;
 
-    if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+    isCancelledRef.current = true;
+    if (supported) {
       window.speechSynthesis.cancel();
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+      }
     }
 
-    const voices = window.speechSynthesis.getVoices();
+    const voices = supported ? window.speechSynthesis.getVoices() : [];
     const selectedVoice = selectSpanishVoice(voices) || voice;
+
     const fallbackSpeech = () => {
       if (!supported) return;
-      const content = text;
-      const utterance = new SpeechSynthesisUtterance(content);
-      if (selectedVoice) {
-        utterance.voice = selectedVoice;
-        utterance.lang = selectedVoice.lang || 'es-419';
-      } else {
-        utterance.lang = 'es-419';
-      }
-      utterance.volume = 1;
-      utterance.rate = 1;
-      utterance.pitch = 1;
-      utteranceRef.current = utterance;
+      const chunks = splitTextIntoChunks(text, 180);
+      if (chunks.length === 0) return;
 
-      utterance.onstart = () => setSpeaking(true);
-      utterance.onend = () => {
-        setSpeaking(false);
-        utteranceRef.current = null;
-      };
-      utterance.onerror = () => {
-        setSpeaking(false);
-        utteranceRef.current = null;
+      isCancelledRef.current = false;
+      let index = 0;
+
+      const speakNextChunk = () => {
+        if (isCancelledRef.current || index >= chunks.length) {
+          setSpeaking(false);
+          utteranceRef.current = null;
+          return;
+        }
+
+        const utterance = new SpeechSynthesisUtterance(chunks[index]);
+        if (selectedVoice) {
+          utterance.voice = selectedVoice;
+          utterance.lang = selectedVoice.lang || 'es-419';
+        } else {
+          utterance.lang = 'es-419';
+        }
+        utterance.volume = 1;
+        utterance.rate = 1;
+        utterance.pitch = 1;
+        utteranceRef.current = utterance;
+
+        utterance.onstart = () => {
+          if (!isCancelledRef.current) setSpeaking(true);
+        };
+
+        utterance.onend = () => {
+          index += 1;
+          if (!isCancelledRef.current && index < chunks.length) {
+            speakNextChunk();
+          } else {
+            setSpeaking(false);
+            utteranceRef.current = null;
+          }
+        };
+
+        utterance.onerror = () => {
+          setSpeaking(false);
+          utteranceRef.current = null;
+        };
+
+        window.speechSynthesis.speak(utterance);
       };
 
-      window.speechSynthesis.speak(utterance);
+      // Pequeña pausa de 50ms tras cancel() para evitar bloqueo en Chrome Windows
+      setTimeout(speakNextChunk, 50);
     };
 
     if (audioSrc && !preferTTS) {
@@ -109,6 +184,7 @@ function ReadSection({ title, text, ariaLabel, audioSrc, preferTTS = false }) {
 
   const handleStop = () => {
     let stopped = false;
+    isCancelledRef.current = true;
 
     if (audioRef.current && !audioRef.current.paused) {
       audioRef.current.pause();
@@ -122,9 +198,7 @@ function ReadSection({ title, text, ariaLabel, audioSrc, preferTTS = false }) {
       stopped = true;
     }
 
-    if (stopped) {
-      setSpeaking(false);
-    }
+    setSpeaking(false);
   };
 
   return (

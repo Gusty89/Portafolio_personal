@@ -5,7 +5,7 @@ function Navbar({ theme, onToggleTheme }) {
     <header className="site-header">
       <nav className="site-nav" aria-label="Navegación principal">
         <NavLink to="/">Inicio</NavLink>
-        <NavLink to="/sobre-mi">Quién soy</NavLink>
+        <NavLink to="/experiencia">Experiencia</NavLink>
         <NavLink to="/proyectos">Proyectos</NavLink>
         <NavLink to="/certificaciones">Certificaciones</NavLink>
         <NavLink to="/contacto">Contacto</NavLink>

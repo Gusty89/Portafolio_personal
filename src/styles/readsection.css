@@ -1,0 +1,119 @@
+.speech-button {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0;
+  border-radius: 50%;
+  color: #2563eb;
+  border-color: #2563eb;
+  background: rgba(37, 99, 235, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.18);
+  justify-content: center;
+  font-weight: 700;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.speech-button span {
+  font-size: 1rem;
+}
+
+.speech-button:hover:not(:disabled) {
+  background: rgba(37, 99, 235, 0.16);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.08);
+}
+
+.speech-button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.speech-button-active {
+  background: #2563eb;
+  color: white;
+  border-color: transparent;
+}
+
+.speech-button-active:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.speech-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.speech-button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 4px;
+}
+
+.speech-button[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) scale(0.92);
+  opacity: 0;
+  white-space: nowrap;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.92);
+  color: #f8fafc;
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.speech-button:hover[data-tooltip]:not(:disabled),
+.speech-button:focus-visible[data-tooltip] {
+  outline: none;
+}
+
+.speech-button:hover[data-tooltip]::after,
+.speech-button:focus-visible[data-tooltip]::after {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+.speech-controls {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-flex;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.section {
+  padding: 48px 0;
+}
+
+.section h2 {
+  font-size: 2rem;
+  margin: 0 0 18px;
+}
+
+.intro h2 {
+  text-align: center;
+}
+
+.intro-content {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.intro p {
+  max-width: 720px;
+  margin: 0 auto 24px;
+  color: #475569;
+  text-align: center;
+}

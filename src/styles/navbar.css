@@ -1,0 +1,35 @@
+.site-header {
+  display: flex;
+  justify-content: center;
+  padding: 14px 0 0;
+  margin-bottom: 12px;
+}
+
+.site-nav {
+  display: inline-flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.site-nav a {
+  color: #111827;
+  text-decoration: none;
+  font-weight: 600;
+  
+  /* CAMBIO AQUÍ: Más padding a los lados (16px) que arriba/abajo (8px) */
+  padding: 16px 16px; 
+  
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  
+  /* Asegura que el texto no se ajuste de forma extraña */
+  white-space: nowrap; 
+}
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  background: rgba(37, 99, 235, 0.12);
+  color: #1d4ed8;
+  border-color: rgba(37, 99, 235, 0.32);
+}

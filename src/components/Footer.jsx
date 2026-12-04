@@ -1,16 +1,20 @@
-function Footer({ theme }) { // 1. Recibimos la prop 'theme'
-  
+import { Link } from "react-router-dom";
+import "../styles/footer.css";
+
+function Footer({ theme }) {
   return (
-    // 2. Usamos la clase dinámica basada en el estado recibido
     <footer className={`site-footer ${theme}`}>
       <div className="footer-content">
-        <p>
-          © {new Date().getFullYear()} Gustavo David Paniagua.
-          Todos los derechos reservados.
-        </p>
-        <p>
-          Analista de Sistemas | Desarrollador Web
-        </p>
+        {/* Navegación interna entre rutas */}
+        <nav className="footer-nav" aria-label="Navegación del pie de página">
+          <Link to="/">Inicio</Link>
+          <Link to="/experiencia">Experiencia</Link>
+          <Link to="/proyectos">Proyectos</Link>
+          <Link to="/certificaciones">Certificaciones</Link>
+          <Link to="/contacto">Contacto</Link>
+        </nav>
+
+        {/* Enlaces a redes y contacto externo */}
         <div className="footer-links">
           <a
             href="https://github.com/Gusty89"
@@ -34,6 +38,12 @@ function Footer({ theme }) { // 1. Recibimos la prop 'theme'
           >
             Email
           </a>
+        </div>
+
+        {/* Datos y Copyright */}
+        <div className="footer-info">
+          <p>Analista de Sistemas | Desarrollador Web | Soporte Técnico</p>
+          <p>© {new Date().getFullYear()} Gustavo David Paniagua. Todos los derechos reservados.</p>
         </div>
       </div>
     </footer>

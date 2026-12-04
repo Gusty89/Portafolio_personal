@@ -1,0 +1,277 @@
+/* ==========================================================================
+   MODO OSCURO - NUCLEO Y VARIABLES DE COLOR
+   ========================================================================== */
+
+/* Se activa si 'dark' está en <html>, <body> o en la raíz */
+:root.dark,
+html.dark,
+body.dark,
+.dark {
+  color-scheme: dark;
+  background-color: #0f172a;
+  color: #f8fafc;
+}
+
+/* Fondo principal */
+:root.dark body,
+body.dark {
+  color: #f8fafc;
+  background-color: #0f172a;
+  background-image: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)), url('/hero-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* Shell y Contenedores Principales */
+:root.dark .app-shell,
+.dark .app-shell {
+  background: rgba(15, 23, 42, 0.9);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.6);
+}
+
+:root.dark .hero-card,
+:root.dark .about-integrated,
+:root.dark .skill-card,
+:root.dark .project-card,
+:root.dark .contact-section,
+.dark .hero-card,
+.dark .about-integrated,
+.dark .skill-card,
+.dark .project-card,
+.dark .contact-section {
+  background: rgba(15, 23, 42, 0.78);
+  border-color: rgba(148, 163, 184, 0.25);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================================================
+   TIPOGRAFÍA Y CONTRASTE DE TEXTO EN MODO OSCURO
+   ========================================================================== */
+
+/* Encabezados y Títulos Principales (Solución a textos oscuros e ilegibles) */
+:root.dark h1,
+:root.dark h2,
+:root.dark h3,
+:root.dark h4,
+.dark h1,
+.dark h2,
+.dark h3,
+.dark h4,
+:root.dark #hero-title,
+:root.dark #about-box-title,
+:root.dark .hero-name,
+:root.dark .hero-card-content h2,
+:root.dark .about-header h2 {
+  color: #f8fafc !important;
+}
+
+/* Párrafos y Textos de Cuerpo */
+:root.dark p,
+:root.dark span,
+:root.dark li,
+.dark p,
+.dark span,
+.dark li,
+:root.dark .hero-copy p,
+:root.dark .hero-role,
+:root.dark .hero-description,
+:root.dark .hero-description-stack,
+:root.dark .about-intro,
+:root.dark .about-summary,
+:root.dark .intro p,
+:root.dark .contact-section p,
+:root.dark .skill-card p,
+:root.dark .project-card p,
+:root.dark .intro-list,
+:root.dark .intro-list .intro-text {
+  color: #cbd5e1 !important;
+}
+
+/* Subtítulos de Secciones y Roles */
+:root.dark .hero-role,
+.dark .hero-role {
+  color: #94a3b8 !important;
+}
+
+/* Tarjetas de Habilidades / Competencias (.about-card) */
+:root.dark .about-card,
+.dark .about-card {
+  background: rgba(30, 41, 59, 0.7);
+  border-color: rgba(51, 65, 85, 0.8);
+}
+
+:root.dark .about-card h3,
+.dark .about-card h3 {
+  color: #38bdf8 !important; /* Cian neón de alto contraste */
+}
+
+:root.dark .about-card li,
+.dark .about-card li {
+  color: #e2e8f0 !important;
+}
+
+:root.dark .about-card li::before,
+.dark .about-card li::before {
+  color: #38bdf8 !important;
+}
+
+/* Bloque Destacado de Objetivo Profesional */
+:root.dark .about-target,
+.dark .about-target {
+  background: rgba(56, 189, 248, 0.1);
+  border-left-color: #38bdf8;
+  color: #f8fafc !important;
+}
+
+:root.dark .about-target strong,
+:root.dark .about-target em,
+.dark .about-target strong,
+.dark .about-target em {
+  color: #38bdf8 !important;
+}
+
+/* ==========================================================================
+   BOTONES, ICONOS Y ENLACES EN MODO OSCURO
+   ========================================================================== */
+
+/* Enlace a Graduación UNPAZ */
+:root.dark .graduation-link,
+.dark .graduation-link {
+  color: #38bdf8 !important;
+  background: rgba(56, 189, 248, 0.15) !important;
+}
+
+:root.dark .graduation-link:hover,
+.dark .graduation-link:hover {
+  color: #7dd3fc !important;
+  background: rgba(56, 189, 248, 0.3) !important;
+}
+
+/* Botón de Descarga de CV */
+:root.dark .btn-primary-cv,
+.dark .btn-primary-cv {
+  background: #38bdf8;
+  color: #0f172a !important; /* Texto oscuro sobre fondo cian brillante para máximo contraste */
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+}
+
+:root.dark .btn-primary-cv:hover,
+.dark .btn-primary-cv:hover {
+  background: #7dd3fc;
+  color: #0f172a !important;
+  box-shadow: 0 0 30px rgba(56, 189, 248, 0.5);
+}
+
+/* Redes Sociales en Modo Oscuro */
+:root.dark .social-link,
+.dark .social-link {
+  background: rgba(30, 41, 59, 0.8);
+  border-color: rgba(71, 85, 105, 0.8);
+  color: #94a3b8;
+}
+
+:root.dark .social-link--linkedin:hover { color: #38bdf8; border-color: #38bdf8; background: rgba(56, 189, 248, 0.15); }
+:root.dark .social-link--github:hover   { color: #f8fafc; border-color: #f8fafc; background: rgba(248, 250, 252, 0.15); }
+:root.dark .social-link--email:hover    { color: #f87171; border-color: #f87171; background: rgba(248, 113, 113, 0.15); }
+:root.dark .social-link--whatsapp:hover { color: #4ade80; border-color: #4ade80; background: rgba(74, 222, 128, 0.15); }
+
+/* Badges y Fechas */
+:root.dark .badge,
+:root.dark .hero-badge,
+.dark .hero-badge {
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.3);
+  color: #38bdf8 !important;
+}
+
+/* Botones Secundarios y Navegación */
+:root.dark .button-secondary,
+.dark .button-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc !important;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+:root.dark .site-nav a,
+.dark .site-nav a {
+  color: #f8fafc;
+}
+
+:root.dark .site-nav a:hover,
+:root.dark .site-nav a:focus-visible,
+.dark .site-nav a:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.3);
+}
+
+:root.dark .contact-form input,
+:root.dark .contact-form textarea,
+.dark .contact-form input,
+.dark .contact-form textarea {
+  border-color: #475569;
+  background: rgba(15, 23, 42, 0.6);
+  color: #f8fafc;
+}
+
+/* Footer Links */
+:root.dark .footer-links a,
+.dark .footer-links a {
+  color: #94a3b8;
+}
+
+/* --- Theme Toggle (Botón de cambio de tema) --- */
+.theme-toggle {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  border-radius: 100% !important;
+  flex-shrink: 0;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 10px auto 16px auto;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ==========================================================================
+   ÍCONOS Y HERRAMIENTAS EN MODO OSCURO
+   ========================================================================== */
+
+/* Visibilidad y filtro de sombra general en modo oscuro */
+:root.dark .tech-stack-icons .tech-icon,
+.dark .tech-stack-icons .tech-icon {
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
+}
+
+/* Adaptación de colores para SVGs e íconos en fondo oscuro */
+:root.dark .icon-anydesk,
+.dark .icon-anydesk {
+  color: #f87171 !important; /* Rojo neón accesible */
+}
+
+:root.dark .icon-teamviewer,
+.dark .icon-teamviewer {
+  color: #38bdf8 !important; /* Azul celeste neón brillante */
+}
+
+:root.dark .icon-virtualbox,
+.dark .icon-virtualbox {
+  color: #60a5fa !important; /* Azul claro para destacar sobre el fondo */
+}
+
+:root.dark .icon-bash,
+.dark .icon-bash,
+:root.dark .devicon-bash-plain,
+.dark .devicon-bash-plain {
+  color: #f8fafc !important; /* Blanco puro para máxima visibilidad */
+}
+
+/* Brillo y realce en hover (Modo Oscuro) */
+:root.dark .tech-icon:hover,
+.dark .tech-icon:hover {
+  filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.6)) scale(1.25) translateY(-4px);
+}

@@ -1,34 +1,15 @@
-import Hero from "../components/Hero.jsx";
-import About from "../components/About.jsx";
-import Projects from "../components/Projects.jsx";
-import Certifications from "../components/Certifications.jsx";
-import Contact from "../components/Contact.jsx";
-
+import Hero from "../components/Hero";
+import Experience from "../components/Experience";
+import Projects from "../components/Projects";
+import Certifications from "../components/Certifications";
+import Contact from "../components/Contact";
 
 function Home({ theme, onToggleTheme }) {
-
   return (
-
     <>
-
-      <Hero
-        theme={theme}
-        onToggleTheme={onToggleTheme}
-      />
-
-      <About />
-
-      <Projects />
-
-      <Certifications />
-
-      <Contact />
-
+      <Hero theme={theme} onToggleTheme={onToggleTheme} />
     </>
-
   );
-
 }
-
 
 export default Home;
